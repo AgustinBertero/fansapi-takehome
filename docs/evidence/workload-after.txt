@@ -1,0 +1,34 @@
+Workload: burst=8 duplicate requests per account; retry delays from config; timeout=60s.
+Simulator: madison420ivy returns HTTP 429 (no Retry-After) for the first 3 calls, then valid nested format; luna_art returns valid nested format.
+
++---------------------------------+-------+
+| Metric | Value |
++---------------------------------+-------+
+| completed | yes |
+| requested_job_dispatches | 16 |
+| queued_jobs_after_burst | 2 |
+| successful_refreshes | 2 |
+| total_attempts | 5 |
+| attempts_per_successful_refresh | 2.5 |
+| oldest_waiting_job_age_seconds | 10 |
+| pending_jobs_at_end | 0 |
+| elapsed_seconds | 11 |
++---------------------------------+-------+
+Stored profiles:
++---------------+--------+----------+---------------------+--------------------+---------------------+---------------------+
+| username | likes | revision | last_attempt_status | last_attempt_error | last_success_at | next_refresh_at |
++---------------+--------+----------+---------------------+--------------------+---------------------+---------------------+
+| luna_art | 50500 | 21 | success | null | 2026-12-16 18:16:56 | 2026-12-19 18:16:56 |
+| madison420ivy | 121000 | 11 | success | null | 2026-12-16 18:17:05 | 2026-12-17 18:17:05 |
++---------------+--------+----------+---------------------+--------------------+---------------------+---------------------+
+Attempts:
++---------------+--------------------------------------+---------+--------------+-------------+-------------------+----------------+--------------+-------------+
+| username | job_id | attempt | outcome | http_status | incoming_revision | incoming_likes | wait_seconds | duration_ms |
++---------------+--------------------------------------+---------+--------------+-------------+-------------------+----------------+--------------+-------------+
+| madison420ivy | 5cbef65f-896a-4e6c-b1fe-a98887f0dcd7 | 1 | rate_limited | 429 | null | null | 1 | 1 |
+| luna_art | 7b578b5c-40b3-46ba-8357-46127c43e5d7 | 1 | success | 200 | 21 | 50500 | 1 | 1 |
+| madison420ivy | 5cbef65f-896a-4e6c-b1fe-a98887f0dcd7 | 2 | rate_limited | 429 | null | null | 4 | 0 |
+| madison420ivy | 5cbef65f-896a-4e6c-b1fe-a98887f0dcd7 | 3 | rate_limited | 429 | null | null | 7 | 1 |
+| madison420ivy | 5cbef65f-896a-4e6c-b1fe-a98887f0dcd7 | 4 | success | 200 | 11 | 121000 | 10 | 0 |
++---------------+--------------------------------------+---------+--------------+-------------+-------------------+----------------+--------------+-------------+
+JSON_SUMMARY={"completed":true,"requested_job_dispatches":16,"queued_jobs_after_burst":2,"total_attempts":5,"successful_refreshes":2,"attempts_per_successful_refresh":2.5,"oldest_waiting_job_age_seconds":10,"pending_jobs_at_end":0,"elapsed_seconds":11,"stored_profiles":[{"username":"luna_art","likes":50500,"revision":21,"last_attempt_status":"success","last_attempt_error":null,"last_success_at":"2026-12-16 18:16:56","next_refresh_at":"2026-12-19 18:16:56"},{"username":"madison420ivy","likes":121000,"revision":11,"last_attempt_status":"success","last_attempt_error":null,"last_success_at":"2026-12-16 18:17:05","next_refresh_at":"2026-12-17 18:17:05"}],"attempts":[{"username":"madison420ivy","job_id":"5cbef65f-896a-4e6c-b1fe-a98887f0dcd7","attempt":1,"outcome":"rate_limited","http_status":429,"incoming_revision":null,"incoming_likes":null,"wait_seconds":1,"duration_ms":1},{"username":"luna_art","job_id":"7b578b5c-40b3-46ba-8357-46127c43e5d7","attempt":1,"outcome":"success","http_status":200,"incoming_revision":21,"incoming_likes":50500,"wait_seconds":1,"duration_ms":1},{"username":"madison420ivy","job_id":"5cbef65f-896a-4e6c-b1fe-a98887f0dcd7","attempt":2,"outcome":"rate_limited","http_status":429,"incoming_revision":null,"incoming_likes":null,"wait_seconds":4,"duration_ms":0},{"username":"madison420ivy","job_id":"5cbef65f-896a-4e6c-b1fe-a98887f0dcd7","attempt":3,"outcome":"rate_limited","http_status":429,"incoming_revision":null,"incoming_likes":null,"wait_seconds":7,"duration_ms":1},{"username":"madison420ivy","job_id":"5cbef65f-896a-4e6c-b1fe-a98887f0dcd7","attempt":4,"outcome":"success","http_status":200,"incoming_revision":11,"incoming_likes":121000,"wait_seconds":10,"duration_ms":0}]}

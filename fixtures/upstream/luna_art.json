@@ -1,0 +1,20 @@
+{
+    "id": 71930452,
+    "username": "luna_art",
+    "name": "Luna Art",
+    "displayName": "Luna Art Studio",
+    "about": "Second local fixture used to show account isolation in the repeatable workload.",
+    "avatar": "https://cdn.example.test/avatars/luna_art.jpg",
+    "banner": "https://cdn.example.test/banners/luna_art.jpg",
+    "isVerified": false,
+    "isAdult": false,
+    "location": "Buenos Aires, AR",
+    "website": "https://example.test/luna_art",
+    "joinDate": "2021-11-02",
+    "postsCount": 128,
+    "photosCount": 540,
+    "videosCount": 42,
+    "subscribersCount": 2100,
+    "likes": 50000,
+    "revision": 20
+}

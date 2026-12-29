@@ -1,0 +1,20 @@
+{
+    "id": 48201934,
+    "username": "madison420ivy",
+    "name": "Madison Ivy",
+    "displayName": "Madison Ivy",
+    "about": "Local fixture representing a creator profile used for the FansAPI take-home exercise.",
+    "avatar": "https://cdn.example.test/avatars/madison420ivy.jpg",
+    "banner": "https://cdn.example.test/banners/madison420ivy.jpg",
+    "isVerified": true,
+    "isAdult": true,
+    "location": "Los Angeles, CA",
+    "website": "https://example.test/madison420ivy",
+    "joinDate": "2019-05-14",
+    "postsCount": 412,
+    "photosCount": 1820,
+    "videosCount": 350,
+    "subscribersCount": 18400,
+    "likes": 120000,
+    "revision": 10
+}

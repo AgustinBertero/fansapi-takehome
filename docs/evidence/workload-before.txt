@@ -1,0 +1,31 @@
+Workload: burst=8 duplicate requests per account; retry delays from config; timeout=30s.
+Simulator: madison420ivy returns HTTP 429 (no Retry-After) for the first 3 calls, then valid nested format; luna_art returns valid nested format.
+
++---------------------------------+-------+
+| Metric | Value |
++---------------------------------+-------+
+| completed | yes |
+| requested_job_dispatches | 16 |
+| queued_jobs_after_burst | 2 |
+| successful_refreshes | 2 |
+| total_attempts | 2 |
+| attempts_per_successful_refresh | 1 |
+| oldest_waiting_job_age_seconds | 1 |
+| pending_jobs_at_end | 0 |
+| elapsed_seconds | 1 |
++---------------------------------+-------+
+Stored profiles:
++---------------+-------+----------+---------------------+--------------------+---------------------+---------------------+
+| username | likes | revision | last_attempt_status | last_attempt_error | last_success_at | next_refresh_at |
++---------------+-------+----------+---------------------+--------------------+---------------------+---------------------+
+| luna_art | 0 | 21 | success | null | 2026-12-16 18:13:59 | 2026-12-19 18:13:59 |
+| madison420ivy | 0 | 0 | success | null | 2026-12-16 18:13:59 | 2026-12-19 18:13:59 |
++---------------+-------+----------+---------------------+--------------------+---------------------+---------------------+
+Attempts:
++---------------+--------------------------------------+---------+---------+-------------+-------------------+----------------+--------------+-------------+
+| username | job_id | attempt | outcome | http_status | incoming_revision | incoming_likes | wait_seconds | duration_ms |
++---------------+--------------------------------------+---------+---------+-------------+-------------------+----------------+--------------+-------------+
+| madison420ivy | 337f8e08-e36f-4e2d-b837-f452047568b3 | 1 | success | 200 | 0 | 0 | 1 | 0 |
+| luna_art | da8a0aa0-c7fd-4f14-aaa6-d95e771cc5c4 | 1 | success | 200 | 21 | 0 | 1 | 1 |
++---------------+--------------------------------------+---------+---------+-------------+-------------------+----------------+--------------+-------------+
+JSON_SUMMARY={"completed":true,"requested_job_dispatches":16,"queued_jobs_after_burst":2,"total_attempts":2,"successful_refreshes":2,"attempts_per_successful_refresh":1,"oldest_waiting_job_age_seconds":1,"pending_jobs_at_end":0,"elapsed_seconds":1,"stored_profiles":[{"username":"luna_art","likes":0,"revision":21,"last_attempt_status":"success","last_attempt_error":null,"last_success_at":"2026-12-16 18:13:59","next_refresh_at":"2026-12-19 18:13:59"},{"username":"madison420ivy","likes":0,"revision":0,"last_attempt_status":"success","last_attempt_error":null,"last_success_at":"2026-12-16 18:13:59","next_refresh_at":"2026-12-19 18:13:59"}],"attempts":[{"username":"madison420ivy","job_id":"337f8e08-e36f-4e2d-b837-f452047568b3","attempt":1,"outcome":"success","http_status":200,"incoming_revision":0,"incoming_likes":0,"wait_seconds":1,"duration_ms":0},{"username":"luna_art","job_id":"da8a0aa0-c7fd-4f14-aaa6-d95e771cc5c4","attempt":1,"outcome":"success","http_status":200,"incoming_revision":21,"incoming_likes":0,"wait_seconds":1,"duration_ms":1}]}

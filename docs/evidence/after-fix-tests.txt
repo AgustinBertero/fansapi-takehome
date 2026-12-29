@@ -1,0 +1,59 @@
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.6
+Configuration: /home/agustin/dev/bertium/fansapi-takehome/phpunit.xml
+
+Time: 00:00.660, Memory: 58.50 MB
+
+[4mCadence And Scheduling (Tests\Feature\CadenceAndScheduling)[0m
+[32m ✔ [0mCadence boundary exactly 100000 belongs to 72h group
+[32m ✔ [0mScheduler dispatches due profiles once and skips pending duplicates
+[32m ✔ [0mScout database search returns matching profiles
+
+[4mDuplicate And Out Of Order (Tests\Feature\DuplicateAndOutOfOrder)[0m
+[32m ✔ [0mDuplicate execution does not create duplicate profiles or refresh twice
+[32m ✔ [0mLate response with older revision does not overwrite newer data
+[32m ✔ [0mTwo different profiles are stored independently
+
+[4mFailed Request Protection (Tests\Feature\FailedRequestProtection)[0m
+[32m ✔ [0mFailed requests never erase last valid data or count as success
+
+[4mHttp Only Fans Client (Tests\Feature\HttpOnlyFansClient)[0m
+[32m ✔ [0mMaps 429 without retry after to rate limited
+[32m ✔ [0mMaps 500 empty body to transient failure
+[32m ✔ [0mMaps 404 to permanent failure
+[32m ✔ [0mMaps invalid json 200 to invalid response
+[32m ✔ [0mValid 200 returns decoded payload
+
+[4mIncident Reproduction Command (Tests\Feature\IncidentReproductionCommand)[0m
+[32m ✔ [0mIncident reproduce command shows legacy handler behavior
+
+[4mProfile Ui (Tests\Feature\ProfileUi)[0m
+[32m ✔ [0mProfile list uses scout search and shows stored data
+
+[4mRefresh Job Config (Tests\Unit\RefreshJobConfig)[0m
+[32m ✔ [0mTimeout and retry invariants are aligned
+
+[4mRefresh Retry Policy (Tests\Unit\RefreshRetryPolicy)[0m
+[32m ✔ [0mRate limit without retry after uses randomized delay between bounds
+[32m ✔ [0mRetry after header is honoured and capped
+[32m ✔ [0mTransient failures use bounded exponential backoff with jitter
+
+[4mResponse Format Regression (Tests\Feature\ResponseFormatRegression)[0m
+[32m ✔ [0mLegacy top level likes format is accepted
+[32m ✔ [0mNested profile likes format is accepted and stored
+[32m ✔ [0mMissing likes is invalid and preserves last valid profile
+[32m ✔ [0mExplicit zero likes is valid
+[32m ✔ [0mNegative and non numeric likes are rejected
+
+[4mRetry Job Behavior (Tests\Feature\RetryJobBehavior)[0m
+[32m ✔ [0mRate limit releases job with randomized delay and preserves data
+[32m ✔ [0mTransient failure releases with exponential backoff
+[32m ✔ [0mPermanent failure does not retry and schedules next refresh
+[32m ✔ [0mRetries stop at max attempts
+
+[4mWorker Crash Replay (Tests\Feature\WorkerCrashReplay)[0m
+[32m ✔ [0mReplaying a job after database write before ack is idempotent
+
+[30;42mOK (28 tests, 309 assertions)[0m
+{"tool":"phpunit","result":"passed","tests":28,"passed":28,"assertions":309,"duration_ms":661}

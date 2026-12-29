@@ -1,0 +1,20 @@
+Command: ./vendor/bin/phpunit --testdox  (on the incident reproduction version, pre-fix)
+Result: FAILURES! Tests: 23, Assertions: 156, Failures: 8.
+
+Failed tests (raw JSON in before-fix-tests.json):
+1. DuplicateAndOutOfOrderTest::test_duplicate_execution_does_not_create_duplicate_profiles_or_refresh_twice
+   Expected: duplicate. Actual: success. (second execution reported a successful refresh)
+2. DuplicateAndOutOfOrderTest::test_late_response_with_older_revision_does_not_overwrite_newer_data
+   Expected: stale. Actual: success. (older revision overwrote newer accepted data)
+3. DuplicateAndOutOfOrderTest::test_two_different_profiles_are_stored_independently
+   Stored madison420ivy with likes=0 revision=11 instead of likes=121000 revision=11.
+4. FailedRequestProtectionTest::test_failed_requests_never_erase_last_valid_data_or_count_as_success
+   Expected rate_limited, actual success (HTTP 429 erased data and counted as success).
+5. ResponseFormatRegressionTest::test_nested_profile_likes_format_is_accepted_and_stored
+   Stored likes=0 instead of 121000 (nested profile.likes ignored).
+6. ResponseFormatRegressionTest::test_missing_likes_is_invalid_and_preserves_last_valid_profile
+   Expected invalid_response, actual success (missing likes defaulted to 0 and was saved as success).
+7. ResponseFormatRegressionTest::test_negative_and_non_numeric_likes_are_rejected
+   Expected invalid_response, actual success (invalid likes values were accepted).
+8. WorkerCrashReplayTest::test_replaying_a_job_after_database_write_before_ack_is_idempotent
+   Expected duplicate, actual success (replayed job reported success again).
